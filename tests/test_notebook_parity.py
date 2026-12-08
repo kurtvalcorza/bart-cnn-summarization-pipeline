@@ -85,7 +85,7 @@ def test_par2_carried_lock_is_the_committed_lock_and_pins_pyproject(notebook: di
     assert files[TEMPLATE["lock"]] == lock_text
     build.check_lock(build._pins(ROOT), lock_text)  # every direct pin at its version, every entry hashed
     locked = build.lock_packages(lock_text)
-    assert locked["torch"] == "2.14.0" and locked["transformers"] == "4.57.6" and "nvidia-cublas" in locked
+    assert locked["torch"] == "2.14.0" and locked["transformers"] == "5.20.2" and "nvidia-cublas" in locked
     assert "--only-binary :all:" in lock_text.splitlines()[1], "the lock must be compiled wheel-only"
 
 
