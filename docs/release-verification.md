@@ -85,8 +85,8 @@ Before changing the registry status from `Candidate` to `Release-grade`:
    never as PASSED;
 4. verify that Section 2 reports the carried files verified and the revision recorded in
    `metadata.dimer.generated_from`, that the isolated environment reports CPython 3.12.12, and that Section 4 reports
-   `versions_match_lock: True` for `torch==2.14.0`, `transformers==4.57.6`, `tokenizers==0.22.2`,
-   `safetensors==0.8.0`, `huggingface-hub==0.36.2` and `numpy==2.5.3`;
+   `versions_match_lock: True` for `torch==2.14.0`, `transformers==5.20.2`, `tokenizers==0.23.3`,
+   `safetensors==0.8.0`, `huggingface-hub==1.32.0` and `numpy==2.5.3`;
 5. verify every default-path stage completes:
    - Section 3: `model.safetensors` (and any other absent manifest entry) fetched from `facebook/bart-large-cnn` at
      the immutable revision, and `verified_files: 8`;
