@@ -8,7 +8,7 @@
 - Generation defaults: `generation_config_for_summarization.json` (SHA-256 `4897361917410254e3132e8fe7786d37f3ef7cff54a650845c1147c2450a790f`, byte-identical to `generation_config.json`) — `num_beams` 4, `length_penalty` 2.0, `no_repeat_ngram_size` 3, `early_stopping` true, `max_length` 142, `min_length` 56; exposed by the package as `DEFAULT_*` constants (length bounds converted to new-token counts).
 - Load-time check: `stage_missing_files()` then `verify_snapshot()` in `src/bart_summarization_pipeline/pipeline.py` — the first refuses a manifest naming another model or revision and fetches only missing manifest entries when `allow_download=True`; the second re-hashes every manifest entry and refuses on any mismatch. Both run before `torch`/`transformers` are imported.
 - DIMER hosting: MIT permits use, modification, distribution and commercial use provided the licence and copyright notice accompany copies; DIMER may mirror the pinned checkpoint in its model store under the upstream license with that notice.
-- Loader trust boundary: `transformers==4.57.6` built-in `BartForConditionalGeneration` + `BartTokenizerFast` (named explicitly because the snapshot has no `tokenizer_config.json`), `trust_remote_code=False`, `local_files_only=True` from the snapshot directory. Hub download is opt-in and pinned to the revision above.
+- Loader trust boundary: `transformers==5.20.2` built-in `BartForConditionalGeneration` + `BartTokenizerFast` (named explicitly because the snapshot has no `tokenizer_config.json`), `trust_remote_code=False`, `local_files_only=True` from the snapshot directory. Hub download is opt-in and pinned to the revision above.
 
 ## Adaptation corpus (not redistributed)
 
